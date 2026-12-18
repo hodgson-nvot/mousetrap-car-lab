@@ -910,4 +910,14 @@ async function downloadFb(){const cell=v=>`"${String(v??'').replace(/"/g,'""')}"
 document.addEventListener('change',e=>{if(e.target.id!=='trialmode'||!ST.db)return;const v=e.target.checked,m=$('#trialmsg');
   ST.db.doc('config/settings').set({minRuns:CFG.minRuns,trial:v,updated:Date.now()}).then(()=>{CFG.trial=v;if(m)m.textContent=v?'On.':'Off.'}).catch(()=>{e.target.checked=!v;if(m)m.textContent='That didn’t save. Try again.'})});
 
+
+/* question catalog for the class sheet sync */
+window.__MTQ=()=>{const L=[],sec=n=>+n===0?'Start here':'Lab '+n,K={mc:'Multiple choice',write:'Written',num:'Calculation',design:'Design'};
+  for(const n in RC)(RC[n]||[]).forEach(q=>L.push({id:q.id,sec:sec(n),kind:'Reading check',text:q.text,opts:q.opts,ans:q.ans}));
+  for(const n in QS){const Q=QS[n];if(!Q)continue;const po=Q.preds&&Q.preds.opts?Object.fromEntries(Q.preds.opts):{};
+    if(Q.preds&&Q.preds.items)Q.preds.items.forEach(q=>L.push({id:q.id,sec:sec(n),kind:'Prediction',text:q.text,popts:po}));
+    (Q.qs||[]).forEach(q=>L.push({id:q.id,sec:sec(n),kind:K[q.type]||q.type,text:q.text,opts:q.opts,ans:q.ans,tol:q.tol,lvl:q.hon?'Honors':q.std?'Standard':'All'}));
+    (Q.hq||[]).forEach(q=>L.push({id:q.id,sec:sec(n),kind:'Honors math',text:q.text,ans:q.ans,tol:q.tol,lvl:'Honors'}))}
+  L.push({id:'5just',sec:'Real car',kind:'Final justification',text:'Justify your final design with your data.',lvl:'Honors'});return L};
+
 }

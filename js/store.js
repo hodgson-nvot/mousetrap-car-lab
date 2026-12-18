@@ -4,7 +4,9 @@ const TEACHER={
   codes:{standard:'GEARS',honors:'TORQUE'}, // class codes students type on the first screen
   teacherCode:'TRAPTEACH',                   // you type this as the class code: preview with every tab unlocked
   minRuns:5,                                 // studio runs needed before each new real-car version
-  trial:true                                 // true = Kit car tab offers sample hallway results (no built car)
+  trial:true,                                // true = Kit car tab offers sample hallway results (no built car)
+  sheetUrl:'',                               // your Google Apps Script web app URL (see apps-script/SETUP.md); blank = no class sheet
+  sheetKey:'mt-6b2ec1a4efd5'                 // must match KEY in apps-script/Code.gs
 };
 /* ============================================================================== */
 (()=>{

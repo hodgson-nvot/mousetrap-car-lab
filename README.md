@@ -20,5 +20,8 @@ Open `js/store.js` and edit the block at the top:
 
 Class periods are in the sign-in list in `index.html` (search for "Engineering 1 Period 6").
 
+## Class sheet (optional)
+To collect every student's answers in a Google Sheet that updates while they work, follow `apps-script/SETUP.md`, then put the web app URL in `sheetUrl` in `js/store.js`.
+
 ## How data works
 Work saves in each student's browser (same computer and browser each time). On the Finish tab, students press **Download my work** and turn in the file (for example on Google Classroom). Drop all the files onto Race control to see the class. Nothing is sent to any server.

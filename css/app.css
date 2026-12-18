@@ -594,3 +594,4 @@ html #xnext.lockd svg{width:18px;height:18px}
 .nudge{animation:nudge 1.5s ease}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 #ffc53100}25%,75%{box-shadow:0 0 0 6px #ffc53166}}
 @media(prefers-reduced-motion:reduce){.nudge{animation:none;outline:3px solid var(--gold)}}
+#xsync{margin:12px 0 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
