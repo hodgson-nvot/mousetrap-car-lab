@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Race control · Mousetrap Car Lab</title>
+<meta name="description" content="Learn how a mousetrap car works, model the kit car, design your own and race it.">
+<meta name="theme-color" content="#0e1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23ff3b44%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500..800&family=Lexend:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/teacher.css">
+</head><body>
+<header class="tbar"><a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg></span><span>Race control<small>Mousetrap Car Lab · teacher</small></span></a>
+<nav id="tnav" aria-label="Dashboard views"><button data-v="overview">Class</button><button data-v="boards">Leaderboards</button><button data-v="gp">Grand Prix</button><button data-v="feedback">Feedback and time</button><button data-v="questions">Questions</button></nav>
+<div class="tright"><label class="sronly" for="tper">Class</label><select id="tper"></select></div></header>
+<main class="rcm"><div class="tdrop"><span><b>Add student work:</b> drag the files students downloaded from the Finish tab anywhere on this page.</span><span class="grow"></span><label class="b3 sm go" for="tfile">Choose files</label><input type="file" id="tfile" accept=".html,text/html" multiple hidden><button class="b3 sm" id="tcsv">Export CSV</button><button class="b3 sm" id="tclear">Clear class</button></div>
+<div id="tmain"></div></main><div id="ttoast" role="status"></div>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+<script src="js/art.js"></script>
+<script src="js/race.js"></script>
+<script src="js/teacher.js"></script>
+</body></html>

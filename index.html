@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mousetrap Car Lab</title>
+<meta name="description" content="Learn how a mousetrap car works, model the kit car, design your own and race it.">
+<meta name="theme-color" content="#0e1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23ff3b44%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2717%27 fill=%27none%27 stroke=%27white%27 stroke-width=%275%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%274%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500..800&family=Lexend:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<div id="welcome" hidden><div class="wg"><div class="door" aria-hidden="true"></div>
+<div class="wl"><h1>Build it.<br>Test it.<br><em>Race it.</em></h1><p>The Mousetrap Car Lab. Learn the physics, earn every part of your car, then design one that beats the kit.</p><div id="wcar"></div></div>
+<form class="wl-card" onsubmit="return false"><h2>Sign in to your garage</h2><p class="wl-sub">Your work saves on this computer.</p>
+<label for="wname">Your full name</label><input id="wname" autocomplete="name" maxlength="60">
+<label for="wper">Your class</label><select id="wper"><option value="">Choose your class</option><option>Engineering 1 Period 6</option><option>Engineering 1 Period 7</option><option>Engineering 2</option></select>
+<label for="wcode">Class code</label><input id="wcode" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="From your teacher">
+<p id="wmsg" role="alert"></p><button class="b3 go" id="wgo" disabled>Open my garage</button>
+<button id="wclose" type="button" class="b3" hidden>Cancel</button><div id="wlist"></div>
+<p class="wl-fine">Teacher? Type your teacher code as the class code to preview without signing in, or open <a href="teacher.html">Race control</a>.</p>
+<p class="wl-fine">Your work saves in this browser. Use the same computer and browser each time, and turn in your work from the Finish tab.</p></form></div></div>
+<header class="band top"><div class="wrap">
+  <h1>Mousetrap Car Lab</h1>
+  <p class="sub">Learn how your TeacherGeek Mousetrap Vehicle 2.0 works, one idea at a time. In each lab: read and watch, predict, test on the model, then explain.</p>
+  <div class="who" id="who">Connecting…</div>
+  <nav class="tabs" id="tabs">
+    <a href="#lab-0" data-n="0"><b>Start here</b><span>How it works</span></a>
+    <a href="#lab-1" data-n="1"><b>Lab 1</b><span>Spring and lever</span></a>
+    <a href="#lab-2" data-n="2"><b>Lab 2</b><span>Wheels and axles</span></a>
+    <a href="#lab-3" data-n="3"><b>Lab 3</b><span>Friction and traction</span></a>
+    <a href="#kit" data-n="k"><b>Kit car</b><span>Predict and test</span></a>
+    <a href="#lab-4" data-n="4"><b>Studio</b><span>Design your car</span></a>
+    <a href="#lab-5" data-n="5"><b>Real car</b><span>Test log</span></a>
+    <a href="#lab-6" data-n="6"><b>Finish</b><span>My answers</span></a>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="L0">
+  <div class="learn">
+    <div class="txt">
+      <h2 class="sec">How does a mousetrap car work?</h2>
+      <div class="keybox"><b>Key ideas</b><ul><li>A mousetrap car runs on one twisted spring. No motor, no battery.</li><li>Winding the wheels backward wraps the string on the drive axle and sets the spring.</li><li>The string pulls the axle, the axle turns the wheels, and the car rolls.</li><li>Friction turns the motion into heat until the car stops.</li></ul></div>
+      <p>A mousetrap car has no motor and no battery. Everything it does comes from one twisted spring. Play the demo and read each step as it happens.</p>
+      <h3>1. Meet the car</h3>
+      <p>Your kit car has a <b>frame</b> made of connector strips, four <b>wheels</b> on dowel <b>axles</b>, and a <b>mousetrap</b> screwed on upside down. A 30 cm dowel zip-tied to the trap's arm is the <b>lever</b>. A <b>string</b> runs from the end of the lever to a clip on the <b>drive axle</b>.</p>
+      <h3>2. Wind it up</h3>
+      <p>You turn the drive wheels backward. The string wraps around the drive axle and pulls the lever back, setting the trap. The twisted spring now stores <b>potential energy</b>.</p>
+      <h3>3. Let go</h3>
+      <p>The spring snaps the lever forward, just as it would snap shut on a mouse.</p>
+      <h3>4. The string turns the wheels</h3>
+      <p>The lever pulls the string, and the string unwinds from the drive axle. That spins the axle, the axle spins the drive wheels, and the wheels push on the floor. The car rolls forward with <b>kinetic energy</b>, the energy of motion.</p>
+      <h3>5. Coast to a stop</h3>
+      <p>When the string is fully unwound, its loop slips off the clip and the car coasts. <b>Friction</b> slowly turns the car's motion into heat until it stops.</p>
+      <p class="key">Energy chain: you → spring → lever → string → axle and wheels → moving car → heat.</p>
+    </div>
+    <div class="viz">
+      <div class="stage cstage"><svg id="cin" role="img" aria-label="Animated demo of a mousetrap car"></svg></div>
+      <ol class="steps" id="instages" style="margin:10px 0 0"></ol>
+      <p class="cap" id="incap"></p>
+      <div class="chain" id="inchain"></div>
+      <div class="next"><button class="go" id="inplay">▶ Play the demo</button><button id="inback">◀ Back</button><button id="innext">Next ▶</button></div>
+    </div>
+  </div>
+  <div class="check narrow" id="rc0"></div>
+  <div class="next" id="nx0"></div>
+</section>
+
+<section id="L1" hidden>
+  <div class="lockcard" id="lock1" hidden></div>
+  <div id="body1">
+  <ol class="steps" id="steps1"></ol>
+  <div class="stp" id="L1-learn">
+    <div class="learn">
+      <div class="txt">
+        <h2 class="sec">Lab 1: The spring and the lever</h2>
+        <div class="keybox"><b>Key ideas</b><ul><li>The spring stores about 1.1 J. That is all the energy the car gets.</li><li>A short lever gives a strong pull over a short distance.</li><li>A long lever gives a gentle pull over a long distance.</li><li>The energy is the same either way.</li></ul></div>
+        <h3>The spring is the engine</h3>
+        <p>Setting the trap twists its spring. A set mousetrap stores about <b>1.1 joules</b> of elastic potential energy, roughly what it takes to lift a textbook 10 cm. That is all the energy your car will ever get.</p>
+        <h3>The lever decides how the energy comes out</h3>
+        <p>The spring always twists the arm with the same <b>torque</b> (twisting push). The string ties on at the end of the lever, so the lever's length changes how hard and how far the string gets pulled.</p>
+        <p>A <b>short lever</b> pulls hard, but its tip only moves a short distance. A <b>long lever</b> pulls gently, but its tip sweeps a big arc and pulls much more string.</p>
+        <p class="key">Force × distance = energy. Hard pull × short distance or gentle pull × long distance: the energy is the same.</p>
+        <h3>The pull fades</h3>
+        <p>The spring is strongest when set. As the arm swings shut, the pull drops to less than half.</p>
+        <div class="math"><h3>The math</h3>
+          <p><b>Torque</b> is force times lever length: τ = F × L. The spring’s torque is about 0.5 N·m when set and 0.2 N·m when shut. Rearranged, the pull at the lever tip is <b>F = τ ÷ L</b>, with L in metres.</p>
+          <p class="ex">Example: a 25 cm lever when set gives F = 0.5 ÷ 0.25 = <b>2.0 N</b>. When shut, F = 0.2 ÷ 0.25 = 0.8 N.</p>
+          <p><b>Work</b> is force times distance: W = F × d. A 2 N pull over 0.3 m does 2 × 0.3 = <b>0.6 J</b> of work. Work and energy are both measured in joules.</p></div>
+      </div>
+      <div class="viz">
+        <div class="stage cstage"><svg id="c1" role="img" aria-label="A 10 cm and a 30 cm lever swinging side by side"></svg></div>
+        <div class="ctrls" id="actl1" style="margin-top:8px"></div>
+        <p class="look"><b>Look for:</b> the size of each red pull arrow, and how much string each lever pulls (the bars). Both levers share the same spring.</p>
+      </div>
+    </div>
+    <div class="check narrow" id="rc1"></div>
+  </div>
+  <div class="stp narrow" id="L1-predict" hidden><div class="qp" id="qp1"></div></div>
+  <div class="stp" id="L1-test" hidden>
+    <div class="testgrid">
+      <div class="bench">
+        <div class="ctrls"><span class="lbl">Lever length</span><div class="seg" id="l1len"><button data-v="10">10 cm</button><button data-v="20">20 cm</button><button data-v="30">30 cm</button></div><button class="go" id="l1go">Release</button><button id="l1clear">Clear graph</button></div>
+        <div class="stage"><svg id="s1"></svg></div>
+        <div class="read" id="r1"></div>
+      </div>
+      <div class="qp" id="qt1"></div>
+    </div>
+  </div>
+  <div class="stp narrow" id="L1-explain" hidden><div class="qm" id="qm1"></div><div class="next" id="nx1"></div></div>
+  </div>
+</section>
+
+<section id="L2" hidden>
+  <div class="lockcard" id="lock2" hidden></div>
+  <div id="body2">
+  <ol class="steps" id="steps2"></ol>
+  <div class="stp" id="L2-learn">
+    <div class="learn">
+      <div class="txt">
+        <h2 class="sec">Lab 2: Wheels and axles</h2>
+        <div class="keybox"><b>Key ideas</b><ul><li>One axle turn rolls the car one wheel circumference.</li><li>Fatter axle: stronger push, less distance.</li><li>Bigger wheel: more distance, weaker push.</li><li>Wheel-to-axle ratio = wheel diameter ÷ axle diameter.</li></ul></div>
+        <h3>From string to wheels</h3>
+        <p>The string is wound around the drive axle. As the lever pulls, the string unwinds and spins the axle. The drive wheels are pressed onto that axle, so they spin with it.</p>
+        <h3>One turn, two distances</h3>
+        <p>Each time the axle turns once, it lets out one <b>axle circumference</b> of string (π × axle diameter), and the car rolls one <b>wheel circumference</b> (π × wheel diameter).</p>
+        <p>On the kit car, one turn uses only 1.6 cm of string but rolls the car about 27 cm.</p>
+        <h3>The wheel-to-axle ratio</h3>
+        <p>Divide the wheel diameter by the axle diameter. A <b>big ratio</b> (big wheel, thin axle) goes far for each centimetre of string, but pushes on the floor gently. A <b>small ratio</b> (fat axle) pushes hard but runs out of string sooner. It works like the gears on a bike.</p>
+        <p class="key">Fatter axle: stronger push, less distance per pull. Bigger wheel: more distance per pull, weaker push.</p>
+        <h3>What axle size does</h3>
+        <p>To make the axle fatter where the string winds, wrap it with tape, tubing or a pulley. The bare dowel still spins in the same hole. A fatter axle uses up string faster, so the car gets a hard shove over a short distance: good for speed, if the wheels don't spin.</p>
+        <h3>What wheel size does</h3>
+        <p><b>Distance per turn.</b> The kit's 86 mm wheel rolls 27 cm per turn. A 120 mm CD rolls 38 cm. A 51 mm wooden wheel rolls only 16 cm.</p>
+        <p><b>Push.</b> The axle twists the wheel with the same torque, but a bigger wheel spreads it over a bigger circle, so it pushes the floor more gently. Wheels that are too big can leave a car too weak to start or to keep rolling.</p>
+        <p><b>Friction.</b> The axle rubs in its hole at a small radius. On a big wheel that rubbing has less leverage against the car, so big wheels slow down less as they coast.</p>
+        <p><b>Weight.</b> Bigger wheels are heavier and harder to spin up, which costs a little speed off the line.</p>
+        <p class="key">Distance cars usually want big, light drive wheels. Speed cars usually want smaller drive wheels with tires for grip.</p>
+        <div class="math"><h3>The math</h3>
+          <p><b>Turns</b> = string length ÷ axle circumference = string ÷ (π × axle diameter). <b>Distance</b> = turns × wheel circumference. Together they give a shortcut: <b>distance = string × (wheel diameter ÷ axle diameter)</b>.</p>
+          <p class="ex">Example: 40 cm of string on a 5 mm axle with 86 mm wheels: distance = 0.40 × (86 ÷ 5) = <b>6.88 m</b>.</p>
+          <p><b>Push on the floor</b> = string pull × (axle diameter ÷ wheel diameter).</p>
+          <p class="ex">Example: a 2 N pull with a 5 mm axle and 86 mm wheels: push = 2 × (5 ÷ 86) = <b>0.12 N</b>.</p></div>
+      </div>
+      <div class="viz">
+        <div class="stage cstage"><svg id="c2" role="img" aria-label="Wheel and axle sets pulling the same string: first different axles, then different wheels"></svg></div>
+        <div class="ctrls" id="actl2" style="margin-top:8px"></div>
+        <p class="look"><b>Look for:</b> every car pulls the same 10 cm of string. First the axle changes, then the wheel. Compare how far each one rolls and how big each push arrow is.</p>
+      </div>
+    </div>
+    <div class="check narrow" id="rc2"></div>
+  </div>
+  <div class="stp narrow" id="L2-predict" hidden><div class="qp" id="qp2"></div></div>
+  <div class="stp" id="L2-test" hidden>
+    <div class="testgrid">
+      <div class="bench">
+        <div class="ctrls"><span class="lbl">Wheel</span><div class="seg" id="l2w"><button data-v="51">Wooden 51 mm</button><button data-v="86">Kit 86 mm</button><button data-v="120">CD 120 mm</button></div></div>
+        <div class="ctrls"><span class="lbl">Axle</span><div class="seg" id="l2a"><button data-v="5">Dowel 5 mm</button><button data-v="10">Taped 10 mm</button><button data-v="20">Spool 20 mm</button></div><button class="go" id="l2go">Pull 10 cm of string</button></div>
+        <div class="stage"><svg id="s2"></svg></div>
+        <div class="read" id="r2"></div>
+      </div>
+      <div class="qp" id="qt2"></div>
+    </div>
+  </div>
+  <div class="stp narrow" id="L2-explain" hidden><div class="qm" id="qm2"></div><div class="next" id="nx2"></div></div>
+  </div>
+</section>
+
+<section id="L3" hidden>
+  <div class="lockcard" id="lock3" hidden></div>
+  <div id="body3">
+  <ol class="steps" id="steps3"></ol>
+  <div class="stp" id="L3-learn">
+    <div class="learn">
+      <div class="txt">
+        <h2 class="sec">Lab 3: Friction and traction</h2>
+        <div class="keybox"><b>Key ideas</b><ul><li>Traction is grip. Too much push spins the wheels.</li><li>Tires add grip but cost a little energy as they roll.</li><li>Extra weight adds friction everywhere.</li><li>Fast cars need grip. Far cars need low friction.</li></ul></div>
+        <h3>Every joule goes somewhere</h3>
+        <p>The spring's 1.1 J becomes the car's motion, and friction slowly turns that motion into heat. The car stops when friction has used up all the energy. To go farther, waste less.</p>
+        <h3>Traction: the good friction</h3>
+        <p>The drive wheels push backward on the floor, and the floor pushes the car forward. That grip is <b>traction</b>. If the axle pushes harder than the wheels can grip, they spin in place and the energy is wasted. Rubber-band tires add grip.</p>
+        <h3>The friction thieves</h3>
+        <p><b>Axle friction:</b> the dowels rub in their reamed holes. Wax (crayon) or graphite (pencil) makes them slicker.</p>
+        <p><b>Rolling resistance:</b> wheels squash a little as they roll. Soft rubber squashes more, so tires cost a little energy every metre.</p>
+        <p><b>Extra mass:</b> more weight presses harder on every rubbing part and is harder to get moving.</p>
+        <p class="key">Fast cars need traction. Far cars need low friction everywhere.</p>
+        <div class="math"><h3>The math</h3>
+          <p><b>Percent change</b> = (new − old) ÷ old × 100. A minus sign means it went down.</p>
+          <p class="ex">Example: the kit car went 8.6 m. With 100 g added it went 6.5 m: (6.5 − 8.6) ÷ 8.6 × 100 = <b>−24%</b>.</p>
+          <p><b>Average friction force</b> = energy used ÷ distance: F = E ÷ d. Friction does work equal to the energy it takes from the car.</p>
+          <p class="ex">Example: 0.9 J of motion energy used up over 8 m: F = 0.9 ÷ 8 = <b>0.11 N</b>.</p></div>
+      </div>
+      <div class="viz">
+        <div class="stage cstage"><svg id="c3" role="img" aria-label="Two cars racing in side-by-side lanes"></svg></div>
+        <div class="ctrls" id="actl3" style="margin-top:8px"></div>
+        <p class="look"><b>Look for:</b> first, a car with no tires against one with rubber-band tires. Then the kit car against one with 100 g of washers taped on. Grey puffs mean the wheels are spinning.</p>
+      </div>
+    </div>
+    <div class="check narrow" id="rc3"></div>
+  </div>
+  <div class="stp narrow" id="L3-predict" hidden><div class="qp" id="qp3"></div></div>
+  <div class="stp" id="L3-test" hidden>
+    <div class="testgrid">
+      <div class="bench">
+        <div class="ctrls"><span class="lbl">Axle</span><div class="seg" id="l3a"><button data-v="5">Dowel 5 mm</button><button data-v="20">Spool 20 mm</button></div><span class="lbl">Tires</span><div class="seg" id="l3t"><button data-v="0">None</button><button data-v="1">Rubber bands</button></div></div>
+        <div class="ctrls"><span class="lbl">Added mass</span><div class="seg" id="l3m"><button data-v="0">0 g</button><button data-v="50">50 g</button><button data-v="100">100 g</button></div></div>
+        <div class="ctrls"><button class="go" id="l3go">Race</button><button id="l3kit">Back to kit car</button></div>
+        <div class="stage"><svg id="s3"></svg></div>
+        <p class="status" id="st3"></p>
+      </div>
+      <div class="qp" id="qt3"></div>
+    </div>
+  </div>
+  <div class="stp narrow" id="L3-explain" hidden><div class="qm" id="qm3"></div><div class="next" id="nx3"></div></div>
+  </div>
+</section>
+
+<section id="LK" hidden>
+  <div class="lockcard" id="lockK" hidden></div>
+  <div id="bodyK"><ol class="steps" id="stepsK"></ol><div id="kbody"></div></div>
+</section>
+
+<section id="L4" hidden>
+  <div class="lockcard" id="lock4" hidden></div>
+  <div id="body4">
+  <ol class="steps" id="steps4"></ol>
+  <div class="stp" id="L4-learn">
+    <div class="learn">
+      <div class="txt">
+        <h2 class="sec">Design studio: before you start</h2>
+        <div class="keybox"><b>Key ideas</b><ul><li>Change one thing at a time.</li><li>The model predicts. Your hallway test decides.</li><li>After every race you answer a short reflection.</li></ul></div>
+        <h3>What the studio does</h3>
+        <p>The studio is a model of your car. Change a setting and it predicts how far and how fast the car will go, and where the spring's energy ends up.</p>
+        <h3>Change one thing at a time</h3>
+        <p>Engineers test one <b>variable</b> at a time. If you change the axle and the lever together and the car gets faster, you won't know which change helped.</p>
+        <h3>The model is not your car</h3>
+        <p>Bent axles, wheels rubbing the frame and crooked tracking aren't in the model. Your real car will usually fall short. Use the studio to decide which change is worth building, then prove it in the hallway with three trials.</p>
+        <p class="key">Predict in the studio, build it, test it three times, log it.</p>
+        <div class="math hon"><h3>Honors: your build budget</h3>
+          <p>You have <b>10 build points</b>. Each setting you change from the kit car costs points: drive wheels 3, body length 3, front wheels 2, axle 2, tires 2, lever 1, trap position 1, string 1, added mass 1. If you go over budget, you can’t race. Spend your points where they matter most for your challenge.</p></div>
+        <h3>Choose your challenge</h3>
+        <div class="chal" id="chal"><button data-v="sprint" aria-pressed="false"><b>Fastest</b><span>Sprint: lowest time over the track (3 m unless your teacher says otherwise).</span></button><button data-v="far" aria-pressed="false"><b>Farthest</b><span>Long shot: greatest distance from the start line to the front of the car.</span></button></div>
+      </div>
+      <div class="viz">
+        <div class="stage cstage"><svg id="c4" role="img" aria-label="The car changing as one setting changes"></svg></div>
+        <div class="ctrls" id="actl4" style="margin-top:8px"></div>
+        <p class="look"><b>Look for:</b> as the axle gets fatter, the car gets quicker over 3 m but stops sooner. As the lever gets longer, it goes farther but takes longer.</p>
+      </div>
+    </div>
+    <div class="next" id="nx4"></div>
+  </div>
+  <div class="stp st" id="L4-design" hidden>
+    <div class="sthead">
+      <div><h2 class="sec">Design studio</h2><p>Change one thing at a time and race it. After each race, answer the reflection before racing again. When you pick a design to build, send it to your <a href="#lab-5">real-car log</a>.</p></div>
+      <div class="ctrls"><span class="lbl">My challenge</span><div class="seg" id="chal2"><button data-v="sprint">Fastest</button><button data-v="far">Farthest</button></div>
+        <span class="lbl">Sprint track</span><div class="seg" id="trk"><button data-v="3">3 m</button><button data-v="5">5 m</button><button data-v="10">10 m</button></div></div>
+    </div>
+    <div class="stgrid">
+      <div class="panel" id="ctl">
+        <h3>Your car</h3>
+        <div class="hon budget" id="budget"></div>
+        <div class="f"><label for="wheel">Drive (back) wheel diameter </label><span class="nb"><input type="number" id="wheelN" min="25" max="300" step="1" inputmode="decimal" aria-label="wheel value"><span>mm</span></span><input type="range" id="wheel" min="25" max="300" step="1" aria-label="wheel slider"><div class="rng"><span>25 mm</span><span>300 mm</span></div><div class="chips" data-for="wheel"><button data-v="51">Wooden 51</button><button data-v="86">Kit 86</button><button data-v="120">CD 120</button><button data-v="180">Large 180</button><button data-v="300">Record 300</button></div></div>
+        <div class="f"><label for="front">Front wheel diameter </label><span class="nb"><input type="number" id="frontN" min="25" max="300" step="1" inputmode="decimal" aria-label="front value"><span>mm</span></span><input type="range" id="front" min="25" max="300" step="1" aria-label="front slider"><div class="rng"><span>25 mm</span><span>300 mm</span></div><div class="chips" data-for="front"><button data-v="51">Wooden 51</button><button data-v="86">Kit 86</button><button data-v="120">CD 120</button></div><div class="hint">The front wheels only roll along. Bigger ones roll more easily but add weight.</div></div>
+        <div class="f"><label for="body">Body length, axle to axle </label><span class="nb"><input type="number" id="bodyN" min="10" max="100" step="1" inputmode="decimal" aria-label="body value"><span>cm</span></span><input type="range" id="body" min="10" max="100" step="1" aria-label="body slider"><div class="rng"><span>10 cm</span><span>100 cm</span></div><div class="chips" data-for="body"><button data-v="20">Short 20</button><button data-v="27">Kit 27</button><button data-v="40">Long 40</button><button data-v="60">Extra long 60</button></div><div class="hint">A longer body gives the trap room to move forward, so a long lever can sit over the drive axle, but the extra frame adds weight. A trap closer to the drive axle puts more weight on the drive wheels for grip.</div><div class="hint" id="bodyHint"></div></div>
+        <div class="f"><label for="axle">Drive axle, where the string winds </label><span class="nb"><input type="number" id="axleN" min="3" max="50" step="0.5" inputmode="decimal" aria-label="axle value"><span>mm</span></span><input type="range" id="axle" min="3" max="50" step="0.5" aria-label="axle slider"><div class="rng"><span>3 mm</span><span>50 mm</span></div><div class="chips" data-for="axle"><button data-v="5">Bare dowel 5</button><button data-v="10">Tape wrap 10</button><button data-v="20">Spool 20</button><button data-v="35">Pulley 35</button></div></div>
+        <div class="f"><label for="lever">Lever length </label><span class="nb"><input type="number" id="leverN" min="5" max="60" step="0.5" inputmode="decimal" aria-label="lever value"><span>cm</span></span><input type="range" id="lever" min="5" max="60" step="0.5" aria-label="lever slider"><div class="rng"><span>5 cm</span><span>60 cm</span></div><div class="hint">Spring to where the string ties on.</div></div>
+        <div class="f"><label for="dist">Spring to drive axle </label><span class="nb"><input type="number" id="distN" min="3" max="95.5" step="0.5" inputmode="decimal" aria-label="dist value"><span>cm</span></span><input type="range" id="dist" min="3" max="95.5" step="0.5" aria-label="dist slider"><div class="rng"><span>3 cm</span><span>95.5 cm</span></div><div class="hint">How far forward the trap's spring sits from the drive axle.</div></div>
+        <div class="f"><label for="string">String length </label><span class="nb"><input type="number" id="stringN" min="10" max="200" step="1" inputmode="decimal" aria-label="string value"><span>cm</span></span><input type="range" id="string" min="10" max="200" step="1" aria-label="string slider"><div class="rng"><span>10 cm</span><span>200 cm</span></div><div class="hint" id="strHint"></div><div class="chips"><button id="fitstr">Fit string to lever</button></div></div>
+        <div class="f"><span class="lb">Drive wheel tires</span><div class="seg" id="tires"><button data-v="0">None</button><button data-v="1">Rubber bands</button></div></div>
+        <div class="f"><label for="mass">Added mass </label><span class="nb"><input type="number" id="massN" min="0" max="500" step="5" inputmode="decimal" aria-label="mass value"><span>g</span></span><input type="range" id="mass" min="0" max="500" step="5" aria-label="mass slider"><div class="rng"><span>0 g</span><span>500 g</span></div></div>
+        <p class="lbl" style="margin:14px 0 0">All runs are modelled on the hallway terrazzo with dry axles.</p>
+      </div>
+      <div class="side">
+        <div class="stick">
+          <div class="stage lane"><svg id="s4"></svg></div>
+    <div class="ctrls"><button class="go" id="race">Race it</button><button id="kit">Reset to kit car</button><button id="pin">Pin to compare</button><button id="savelog">Send to my real-car log</button><span class="lbl" id="simcount"></span> <span class="lbl" id="savemsg"></span></div>
+          <div class="big" id="big"></div>
+        </div>
+        <div class="more">
+          <div class="notes2" id="facts"></div>
+          <p class="note" id="reflmsg" hidden>Answer the reflection questions for your last run first.</p>
+          <div id="refl" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="below"><div class="panel"><h3>Where the spring’s energy went</h3><div id="ebar"></div></div>
+    <div class="panel"><h3>Speed during the run</h3><p class="lbl" style="margin:0" id="figcap"></p><div class="fig"><svg id="chart" role="img" aria-label="Speed versus time"></svg></div></div></div>
+    <details class="how"><summary>How the model works</summary><div class="howto">
+      <p><b>Spring.</b> A mousetrap spring's torque grows as you set it: about 0.2 N·m when shut and 0.5 N·m when set, storing about 1.1 J over its half-turn.</p>
+      <p><b>Lever and string.</b> The string runs from the lever tip to the drive axle. Pull on the string = spring torque ÷ how fast the string pays out as the arm turns. A tip over the axle pulls hardest per degree.</p>
+      <p><b>Axle and wheel.</b> Push on the floor = string pull × axle radius ÷ wheel radius. Each axle turn rolls the car one wheel circumference.</p>
+      <p><b>Grip.</b> If the push is more than the drive wheels’ grip (floor friction × weight on them), the wheels spin and waste energy. Rubber-band tires roughly double grip.</p>
+      <p><b>Friction.</b> Rolling resistance, the axles rubbing in their holes (the string's pull presses the drive axle harder), wobble, and a little air drag.</p>
+      <p><b>Real life.</b> Bent axles, wheels rubbing the frame and crooked tracking aren't modelled. Expect your car to fall short of the prediction; what matters is whether a change helps or hurts.</p>
+    </div></details>
+  </div>
+  </div>
+</section>
+
+<section id="L5" hidden>
+  <div class="lockcard" id="lock5" hidden></div>
+  <div id="body5">
+    <div class="sthead"><div><h2 class="sec">My real car</h2><p>Each time you change your physical car, add a version. Record its measurements, what you changed, at least three hallway trials, and what you saw.</p></div>
+      <div class="ctrls"><button class="go" id="addver">+ Add a car version</button></div></div>
+    <p class="note" id="gate"></p>
+    <p class="lbl" style="margin:6px 0 12px">Measure distance in a straight line from the start line to the front of the car. Time it from release to the finish line. A new version copies the last version's measurements, so you only change what's different. Or use <b>Send to my real-car log</b> in the studio to start from a design you simulated.</p>
+    <div class="panel"><h3>My progress</h3><p class="lbl" style="margin:0" id="progcap"></p><div class="fig" style="height:210px"><svg id="prog" role="img" aria-label="Progress across car versions"></svg></div></div>
+    <div class="hon panel" id="justbox" style="margin-top:14px"></div>
+    <div class="log" id="log" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="L6" hidden><div class="rep"><div class="turnin panel"><h3>Turn in your work</h3><p>When you finish, download your work and upload the file to Google Classroom. If the download is blocked, copy your work and paste it into the assignment.</p><div class="btns"><button class="go" id="tdl">Download my work</button><button id="tcp">Copy my work</button><span id="tmsg" class="lbl" role="status"></span></div></div><div id="rep"></div><div id="teach" hidden></div></div></section>
+</div></main>
+
+<button id="fbbtn" aria-expanded="false" aria-controls="fbpanel">Feedback</button>
+<div id="fbpanel" hidden role="dialog" aria-label="Send feedback"><div class="hd">Send feedback <button id="fbclose" aria-label="Close">×</button></div>
+<p class="lbl" style="margin:4px 0 8px">You're on: <b id="fbwhere"></b></p>
+<div class="seg" id="fbkind"><button data-fbk="bug" data-v="bug">Bug or stuck</button><button data-fbk="confusing" data-v="confusing">Confusing</button><button data-fbk="idea" data-v="idea">Idea</button></div>
+<textarea id="fbtext" maxlength="1500" placeholder="What happened, or what was unclear?"></textarea>
+<div class="btns"><button id="fbsend" disabled>Send</button><span id="fbmsg" class="lbl"></span></div><p id="fbcount" class="lbl" style="margin:6px 0 0"></p></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/store.js"></script>
+<script src="js/game.js"></script>
+<script src="js/art.js"></script>
+<script src="js/race.js"></script>
+<script src="js/pager.js"></script>
+<script src="js/car3d.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/lab.js"></script>
+</body></html>
