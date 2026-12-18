@@ -588,3 +588,9 @@ html .seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .podium b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium em{font-style:normal;font-weight:700;color:var(--c)}
 @media(max-width:640px){.rl{grid-template-columns:1fr}.lname{display:flex;gap:8px;align-items:baseline}.ltrack{height:56px}.lcar{width:78px}}
 html .b3:disabled,html #xnext:disabled{background:var(--bg3)!important;color:var(--mute2)!important;border-color:var(--line)!important;box-shadow:0 5px 0 #07080b!important;opacity:1;filter:none;transform:none}
+
+html #xnext.lockd{--c:var(--bg3);--c2:#07080b;--t:var(--mute);background:var(--bg3)!important;color:var(--mute)!important;border-color:var(--line2)!important;box-shadow:0 5px 0 #07080b!important}
+html #xnext.lockd svg{width:18px;height:18px}
+.nudge{animation:nudge 1.5s ease}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 #ffc53100}25%,75%{box-shadow:0 0 0 6px #ffc53166}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none;outline:3px solid var(--gold)}}

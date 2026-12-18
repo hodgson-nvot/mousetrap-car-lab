@@ -99,11 +99,16 @@ function renderCont(T){const c=$('#xcont');if(onHome()){c.hidden=true;return}
   if((typeof Pager!=='undefined')){Pager.apply(sec,false);const pg=Pager.info(sec);if(pg){if(pg.i>0)back={pg:-1,sec};
     if(pg.i<pg.n-1){c.hidden=false;put(c,`<div class="cin"><button id="xback" class="b3" ${back?'':'disabled'}>${I.left}<span>Back</span></button><p class="chint">Next: ${esc(pg.nextTitle)}</p><button id="xnext" class="b3 go"><span>Continue</span>${I.right}</button></div>`);c._b=back;c._n={pg:1,sec};return}}}
   if(i>=0&&i<bs.length-1){const b=bs[i+1],nm=b.textContent.replace(/^\s*[\d✓]+/,'').trim();if(!b.disabled){next={step:b};hint='Next: '+nm}else hint=(i===0?'Pass the reading check to unlock ':'Finish this step to unlock ')+nm}
-  else if(nt){label='Next checkpoint';if(me&&me.done&&!nt.locked){next={href:nt.href};hint=nt.kick+': '+nt.title}else hint=n==='0'?'Watch the demo and pass the reading checks':'Finish this section to move on'}
+  else if(nt){label='Next checkpoint';const tp=prof()&&prof().teacher;if(tp||(me&&me.done&&!nt.locked)){next={href:nt.href};hint=nt.kick+': '+nt.title}else hint=n==='0'?'Play the whole demo, then pass the reading check':'Finish this section to move on'}
   else{label='Back to garage';next={href:'#home'};hint='You reached the finish'}
-  c.hidden=false;put(c,`<div class="cin"><button id="xback" class="b3" ${back?'':'disabled'}>${I.left}<span>Back</span></button><p class="chint">${esc(hint)}</p><button id="xnext" class="b3 go" ${next?'':'disabled'}><span>${esc(label)}</span>${I.right}</button></div>`);
+  if(!next)next={blocked:true,sec,n,hint};
+  c.hidden=false;put(c,`<div class="cin"><button id="xback" class="b3" ${back?'':'disabled'}>${I.left}<span>Back</span></button><p class="chint">${esc(hint)}</p><button id="xnext" class="b3 go ${next.blocked?'lockd':''}" ${next.blocked?'aria-disabled="true"':''}><span>${esc(label)}</span>${next.blocked?I.lock:I.right}</button></div>`);
   c._b=back;c._n=next}
-function go(t){if(!t)return;if(t.pg){(t.pg>0?Pager.next:Pager.prev)(t.sec);SFX.tick();refresh();return}if(t.step){t.step.click();scrollTo({top:0,behavior:RM?'auto':'smooth'});SFX.tick()}else location.hash=t.href.slice(1)}
+function blocked(t){const sec=t.sec,rc=sec.querySelector('.check:not(:empty)');let msg=t.hint;
+  if(t.n==='0'){const watched=rc&&rc.querySelector('.q');msg=watched?'Answer all three reading-check questions to unlock the next checkpoint.':'Press Play the demo and let all five steps finish. That unlocks the reading check.'}
+  sheet('xp','Almost there',msg);const target=t.n==='0'&&!(rc&&rc.querySelector('.q'))?$('#inplay'):rc||sec.querySelector('.qm,.qp,#kbody');
+  if(target){target.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});target.classList.add('nudge');setTimeout(()=>target.classList.remove('nudge'),1600)}}
+function go(t){if(!t)return;if(t.blocked){blocked(t);return}if(t.pg){(t.pg>0?Pager.next:Pager.prev)(t.sec);SFX.tick();refresh();return}if(t.step){t.step.click();scrollTo({top:0,behavior:RM?'auto':'smooth'});SFX.tick()}else location.hash=t.href.slice(1)}
 
 /* ---------- feedback: sheets, toasts, completion ---------- */
 let seen=null,prevDone=null,prevBadges=null,prevLvl=null,shT;
