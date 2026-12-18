@@ -14,13 +14,13 @@ function ghost(mesh){const g=new T.LineSegments(new T.EdgesGeometry(mesh.geometr
 function build(o){const c={...KIT,...(o.cfg||{})},has=k=>!o.parts||o.parts.has(k),root=new T.Group(),paint=new T.Color(o.paint||'#ff3b44');
   const add=(mesh,k,parent=root)=>{if(has(k)){mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh)}else parent.add(ghost(mesh));return mesh};
   const L=c.body*S,R=c.wheel/20*S,Rf=c.front/20*S,ra=Math.max(c.axle,3)/20*S,W=1.0,trackW=W+.5;
-  const yR=R,yF=Rf,frameY=Math.max(yR,yF)+.03;
+  const yR=R,yF=Rf,railY=x=>yR+(yF-yR)*x/L;/* the rails run straight through both axle holes */
   /* chassis: two rails + cross members, sloped from rear to front axle height */
   const frameMat=mat(paint,{r:.32,m:.35});
-  const len=L+.9,tilt=Math.atan2(yR-yF,L);
-  const chassis=new T.Group();chassis.position.set(L/2,(yR+yF)/2+.12,0);chassis.rotation.z=tilt;root.add(chassis);
+  const len=Math.hypot(L,yF-yR)+.9,tilt=Math.atan2(yF-yR,L);
+  const chassis=new T.Group();chassis.position.set(L/2,(yR+yF)/2,0);chassis.rotation.z=tilt;root.add(chassis);
   [-W/2,W/2].forEach(z=>{const m=new T.Mesh(new T.BoxGeometry(len,.13,.11),frameMat);m.position.z=z;add(m,'0',chassis)});
-  [-.3,L/2-.05,L/2+.35].forEach(x=>{const m=new T.Mesh(new T.BoxGeometry(.12,.08,W),frameMat);m.position.set(x-L/2+(x<0?.12:0),-.01,0);add(m,'0',chassis)});
+  const hl=Math.hypot(L,yF-yR)/2;[-hl+.22,0,hl-.22].forEach(x=>{const m=new T.Mesh(new T.BoxGeometry(.12,.08,W),frameMat);m.position.set(x,.1,0);add(m,'0',chassis)});
   if(has('4')){[-W/2,W/2].forEach(z=>{const s=new T.Mesh(new T.BoxGeometry(len*.96,.035,.115),mat(0xffffff,{r:.25}));s.position.set(0,.07,z);chassis.add(s)})}
   if(has('5')){const cv=document.createElement('canvas');cv.width=cv.height=128;const x=cv.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.fillStyle='#111';x.font='bold 84px Sora,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('7',64,70);
     const tex=new T.CanvasTexture(cv);[1,-1].forEach(sd=>{const d=new T.Mesh(new T.CircleGeometry(.13,32),new T.MeshStandardMaterial({map:tex,roughness:.5}));d.position.set(len*.28,.0,sd*(W/2+.058));d.rotation.y=sd>0?0:Math.PI;chassis.add(d)})}
@@ -40,7 +40,7 @@ function build(o){const c={...KIT,...(o.cfg||{})},has=k=>!o.parts||o.parts.has(k
   [-1,1].forEach(sd=>wheel(R,0,yR,sd*(trackW/2),'2',true));
   [-1,1].forEach(sd=>wheel(Rf,L,yF,sd*(trackW/2),'k',false));
   /* mousetrap: wooden base, spring coil, hammer, lever */
-  const trap=new T.Group();const tx=Math.min(Math.max(c.dist*S,.5),L-.3);trap.position.set(tx,frameY+.22+(yF-yR)*(tx/L),0);trap.rotation.z=tilt;root.add(trap);
+  const trap=new T.Group();const tx=Math.min(Math.max(c.dist*S,.5),L-.3);trap.position.set(tx,railY(tx)+.065+.06,0);trap.rotation.z=tilt;root.add(trap);
   const base=new T.Mesh(new T.BoxGeometry(1.0,.12,.46),mat(0xd8a862,{r:.8}));add(base,'1',trap);
   const coil=new T.Mesh(new T.TorusGeometry(.07,.018,8,24),mat(0xb7bec9,{r:.3,m:.8}));coil.position.set(-.05,.1,0);coil.rotation.y=Math.PI/2;add(coil,'1',trap);
   const levLen=c.lever*S,ang=Math.PI*.78;
